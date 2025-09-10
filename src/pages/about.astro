@@ -1,0 +1,75 @@
+---
+import Welcome from "../components/Welcome.astro";
+import Layout from "../layouts/Layout.astro";
+import About from "./about.astro";
+import Blog from './blog.astro'
+import '../styles/global.css'
+import Footer from '../components/Footer.astro';
+import Navigation from '../components/Navigation.astro'
+
+const pageTitle = "About Me";
+ const identity = { firstName: "Yash", country:
+"India", occupation: "Front-end Developer", hobbies: ["Listening music",
+"Reading", "Cricket"] }; const skills = ["HTML", "CSS", "JavaScript",
+"React","Astro", "Writing Docs"];
+const happy = true;
+const finished = false;
+const goal = 4;
+const skillColor = "navy";
+---
+
+<style>
+  h1,
+  h2 {
+    color: purple;
+    font-size: 2rem;
+  }
+
+  p {
+    color: gray;
+    font-size: 2rem;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .skill {
+    color: var(--skillcolor);
+    font-weight: bold;
+  }
+</style>
+
+<title>{pageTitle}</title>
+
+<Layout>
+  <Navigation home="/" about="/about" blog="/blog" />
+  <h1>Hey there you are seeing about.astro content</h1>
+  <h2>{pageTitle}</h2>
+  <p>Here are a few facts about me:</p>
+  <ul>
+    <li>My name is {identity.firstName}.</li>
+    <li>I live in {identity.country} and I work as a {identity.occupation}.</li>
+    {identity.hobbies.length >= 2 &&
+    <li>
+      Two of my hobbies are: {identity.hobbies[0]} and {identity.hobbies[1]}
+    </li>
+    }
+  </ul>
+  <p>My skills are:</p>
+  <ul>
+    {skills.map((skill) =>
+    <li class="skill">{skill}</li>
+    )}
+  </ul>
+  {happy &&
+  <p>I am happy to be learning Astro!</p>
+  } {finished &&
+  <p>I finished this tutorial!</p>
+  } {goal === 3 ?
+  <p>My goal is to finish in 3 days.</p>
+  :
+  <p>Astro happy learning.</p>
+  }
+  <Footer />
+  <script>
+    import "../scripts/menu.js";
+  </script>
+</Layout>

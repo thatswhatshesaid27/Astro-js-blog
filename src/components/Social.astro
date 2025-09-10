@@ -1,0 +1,31 @@
+---
+const {
+  platformTwitt,
+  usernameTwitt,
+  platformGit,
+  usernameGit,
+  platformYout,
+  usernameYout,
+} = Astro.props;
+---
+
+<style>
+  div {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    justify-content: space-evenly;
+    background-color: yellow;
+  }
+
+  a {
+    text-decoration: none;
+  }
+</style>
+<div>
+  <a href={`https://www.${platformTwitt}.com/${usernameTwitt}`}
+    >{platformTwitt}</a
+  >
+  <a href={`https://www.${platformGit}.com/${usernameGit}`}>{platformGit}</a>
+  <a href={`https://www.${platformYout}.com/${usernameYout}`}>{platformYout}</a>
+</div>
